@@ -1,0 +1,476 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #202124;
+    --surface: #303134;
+    --border: #3c4043;
+    --text-primary: #e8eaed;
+    --text-secondary: #9aa0a6;
+    --accent: #e8eaed;
+  }
+
+  .light {
+    --background: #ffffff;
+    --surface: #f1f3f4;
+    --border: #dadce0;
+    --text-primary: #202124;
+    --text-secondary: #5f6368;
+    --accent: #202124;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-primary font-sans text-text-primary antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  .light body,
+  .light .bg-primary {
+    background-color: #ffffff;
+  }
+
+  .light .bg-surface {
+    background-color: #f1f3f4;
+  }
+
+  .light .border-border {
+    border-color: #dadce0;
+  }
+
+  .light .text-text-primary {
+    color: #202124;
+  }
+
+  .light .text-text-secondary {
+    color: #5f6368;
+  }
+
+  mark {
+    @apply rounded bg-white/10 px-0.5 text-text-primary;
+  }
+
+  .code-block pre {
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  .code-block code {
+    font-family: var(--font-geist-mono), monospace !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer utilities {
+  .animate-page {
+    animation: fadeIn 200ms ease-out;
+  }
+
+  /* ── SVG orb float ── */
+  .svg-orb {
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .svg-orb-2 { animation-delay: -3s; }
+  .svg-orb-3 { animation-delay: -5s; }
+
+  /* ── Grid drift ── */
+  .svg-grid-drift {
+    animation: gridDrift 20s linear infinite;
+  }
+
+  /* ── Architecture diagram (CareStack Blogs) ── */
+  .arch-edge {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation:
+      archEdgeEnter 0.9s ease forwards,
+      archEdgeFlow 1.4s linear 0.9s infinite;
+  }
+  .arch-edge-lit {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation:
+      archEdgeEnter 0.5s ease forwards,
+      archEdgeFlow 0.65s linear 0.5s infinite;
+  }
+  .arch-node-glow {
+    animation: archNodeGlow 2.5s ease-in-out infinite;
+  }
+
+  /* ── Connection lines ── */
+  .svg-draw-line {
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: drawLine 4s ease-in-out infinite;
+  }
+  .svg-draw-line-delay {
+    animation-delay: -2s;
+  }
+
+  /* ── Nodes ── */
+  .svg-node-pulse {
+    animation: nodePulse 3s ease-in-out infinite;
+  }
+  .svg-node-core {
+    animation: nodeGlow 3s ease-in-out infinite;
+  }
+
+  /* ── Hero illustration ── */
+  .svg-dot { animation: dotPop 2s ease-in-out infinite; }
+  .svg-dot-delay-1 { animation-delay: 0.2s; }
+  .svg-dot-delay-2 { animation-delay: 0.4s; }
+
+  .svg-sidebar-active {
+    animation: sidebarPulse 2s ease-in-out infinite;
+  }
+  .svg-sidebar-item { opacity: 0.5; transition: opacity 0.3s; }
+  .group:hover .svg-sidebar-item { opacity: 0.8; }
+
+  .svg-code-line {
+    animation: codeLineIn 0.6s ease-out both;
+  }
+  .svg-cursor-blink {
+    animation: cursorBlink 1s step-end infinite;
+  }
+  .svg-float-badge {
+    animation: floatBadge 4s ease-in-out infinite;
+  }
+
+  /* ── Feature icons on card hover ── */
+  .svg-icon-stroke {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 0;
+  }
+  .group:hover .svg-icon-stroke {
+    animation: iconRedraw 0.6s ease forwards;
+  }
+  .group:hover .svg-icon-stroke-left { animation-delay: 0s; }
+  .group:hover .svg-icon-stroke-right { animation-delay: 0.1s; }
+
+  .group:hover .svg-search-ring { transform-origin: 11px 11px; animation: searchWiggle 0.5s ease; }
+  .group:hover .svg-search-handle { transform-origin: 16px 16px; animation: searchWiggle 0.5s ease 0.1s; }
+
+  .group:hover .svg-phone-notch { animation: notchSlide 0.4s ease; }
+  .group:hover .svg-phone-btn { animation: btnPulse 0.6s ease; }
+
+  @keyframes iconRedraw {
+    from { stroke-dashoffset: 60; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* ── Logo ── */
+  .logo-link:hover .logo-shine-line {
+    opacity: 1;
+    animation: logoShine 1.2s ease;
+  }
+
+  /* ── 404 ── */
+  .svg-orbit { animation: orbitSpin 12s linear infinite; transform-origin: 80px 80px; }
+  .svg-float-doc { animation: floatDoc 5s ease-in-out infinite; }
+  .svg-float-search { animation: floatSearch 5s ease-in-out infinite; animation-delay: -2s; }
+  .svg-404-text { animation: textGlow 3s ease-in-out infinite; }
+  .svg-search-pulse { animation: searchPulse 2s ease-in-out infinite; }
+  .svg-particle { animation: particleFloat 3s ease-in-out infinite; opacity: 0.6; }
+
+  /* ── Stats ── */
+  .group:hover .svg-stat-star { animation: starSpin 0.6s ease; transform-origin: 16px 16px; }
+  .group:hover .svg-stat-download { animation: bounceDown 0.5s ease; }
+  .group:hover .svg-stat-user { animation: userBounce 0.5s ease; }
+
+  /* ── CTA ── */
+  .svg-cta-border {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    transition: stroke-dashoffset 1s ease;
+  }
+  .group:hover .svg-cta-border {
+    stroke-dashoffset: 0;
+    animation: ctaBorderSpin 4s linear infinite;
+  }
+  .cta-shimmer {
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(59, 130, 246, 0.08) 50%,
+      transparent 60%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  /* ── Button shimmer ── */
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.15) 50%,
+      transparent 60%
+    );
+    background-size: 200% 100%;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-shimmer:hover::after {
+    opacity: 1;
+    animation: shimmer 0.8s ease;
+  }
+
+  /* ── Docs page ── */
+  .svg-docs-ring {
+    animation: orbitSpin 30s linear infinite;
+    transform-origin: 400px 100px;
+  }
+  .svg-docs-ring-reverse {
+    animation: orbitSpin 20s linear infinite reverse;
+    transform-origin: 400px 100px;
+  }
+  .svg-docs-wave {
+    animation: waveDrift 8s ease-in-out infinite;
+  }
+  .svg-title-accent {
+    animation: titleAccentGrow 0.8s ease-out both;
+  }
+  .svg-clock-hand {
+    animation: clockTick 2s ease-in-out infinite;
+    transform-origin: 8px 8px;
+  }
+  .svg-toc-icon line {
+    transition: transform 0.2s ease;
+  }
+  .group:hover .svg-toc-icon line:nth-child(1) { transform: translateX(1px); }
+  .group:hover .svg-toc-icon line:nth-child(2) { transform: translateX(2px); }
+  .group:hover .svg-toc-icon line:nth-child(3) { transform: translateX(1px); }
+
+  /* ── Search ── */
+  .search-dialog-ring {
+    animation: searchPulseRing 2s ease-in-out infinite;
+  }
+  .svg-search-empty-ring {
+    animation: searchEmptyFloat 3s ease-in-out infinite;
+    transform-origin: 52px 52px;
+  }
+  .svg-search-empty-handle {
+    animation: searchEmptyFloat 3s ease-in-out infinite;
+    animation-delay: -1s;
+  }
+  .svg-search-empty-cross {
+    animation: searchEmptyPulse 2s ease-in-out infinite;
+  }
+
+  .callout-check {
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+    animation: calloutCheckDraw 0.6s ease 0.2s forwards;
+  }
+  .group-hover\/callout .callout-check {
+    animation: calloutCheckDraw 0.4s ease forwards;
+  }
+}
+
+@keyframes waveDrift {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-10px); opacity: 0.8; }
+}
+
+@keyframes titleAccentGrow {
+  from { width: 0; opacity: 0; }
+  to { width: 64px; opacity: 1; }
+}
+
+@keyframes clockTick {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg); }
+}
+
+@keyframes searchPulseRing {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes searchEmptyFloat {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes searchEmptyPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes calloutCheckDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -20px) scale(1.05); }
+  66% { transform: translate(-10px, 15px) scale(0.95); }
+}
+
+@keyframes gridDrift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(40px, 40px); }
+}
+
+@keyframes archEdgeEnter {
+  to {
+    stroke-dashoffset: 0;
+    stroke-dasharray: 10 6;
+  }
+}
+
+@keyframes archEdgeFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -32; }
+}
+
+@keyframes archNodeGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.75; }
+}
+
+@keyframes drawLine {
+  0% { stroke-dashoffset: 1200; opacity: 0.3; }
+  50% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -1200; opacity: 0.3; }
+}
+
+@keyframes nodePulse {
+  0%, 100% { r: 20; opacity: 0.08; }
+  50% { r: 28; opacity: 0.15; }
+}
+
+@keyframes nodeGlow {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes dotPop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes sidebarPulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes codeLineIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 0.6; transform: translateX(0); }
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes logoShine {
+  from { transform: translateX(-36px); opacity: 0; }
+  50% { opacity: 1; }
+  to { transform: translateX(36px); opacity: 0; }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatDoc {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes floatSearch {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(4px, -4px); }
+}
+
+@keyframes textGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes searchPulse {
+  0%, 100% { stroke-width: 3; }
+  50% { stroke-width: 3.5; }
+}
+
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-8px); opacity: 0.9; }
+}
+
+@keyframes starSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(3px); }
+  60% { transform: translateY(-2px); }
+}
+
+@keyframes userBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes searchWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+@keyframes notchSlide {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+
+@keyframes btnPulse {
+  0%, 100% { r: 1; }
+  50% { r: 1.4; }
+}
+
+@keyframes ctaBorderSpin {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -800; }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}

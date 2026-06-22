@@ -1,0 +1,136 @@
+---
+title: API Endpoints
+description: Complete reference for the DevDocs REST API.
+category: API Reference
+order: 5
+---
+
+The DevDocs API provides programmatic access to your documentation content.
+
+## Authentication
+
+All API requests require an API key in the header:
+
+```bash
+curl -H "Authorization: Bearer YOUR_API_KEY" \
+  https://api.devdocs.io/v1/pages
+```
+
+<Callout type="warning" title="Keep Keys Secret">
+  Never expose API keys in client-side code or public repositories.
+</Callout>
+
+## List Pages
+
+Retrieve all documentation pages:
+
+```http
+GET /v1/pages
+```
+
+Response:
+
+```json
+{
+  "data": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "slug": "overview",
+      "category": "Getting Started",
+      "updated_at": "2024-01-15T10:30:00Z"
+    }
+  ],
+  "meta": {
+    "total": 5,
+    "page": 1,
+    "per_page": 20
+  }
+}
+```
+
+## Get Page
+
+Retrieve a single page by slug:
+
+```http
+GET /v1/pages/:slug
+```
+
+### JavaScript Example
+
+```javascript
+const response = await fetch("https://api.devdocs.io/v1/pages/overview", {
+  headers: {
+    Authorization: `Bearer ${process.env.DEVDOCS_API_KEY}`,
+    "Content-Type": "application/json",
+  },
+});
+
+const page = await response.json();
+console.log(page.data.content);
+```
+
+### Python Example
+
+```python
+import requests
+
+headers = {"Authorization": f"Bearer {API_KEY}"}
+response = requests.get(
+    "https://api.devdocs.io/v1/pages/overview",
+    headers=headers
+)
+page = response.json()
+print(page["data"]["title"])
+```
+
+## Search
+
+Search across all documentation:
+
+```http
+GET /v1/search?q=authentication
+```
+
+```sql
+-- Example: Query page metadata
+SELECT slug, title, category
+FROM pages
+WHERE title ILIKE '%auth%'
+   OR content ILIKE '%auth%'
+ORDER BY updated_at DESC
+LIMIT 10;
+```
+
+## Error Responses
+
+| Status | Code | Description |
+| --- | --- | --- |
+| 400 | `invalid_request` | Malformed request parameters |
+| 401 | `unauthorized` | Missing or invalid API key |
+| 404 | `not_found` | Page does not exist |
+| 429 | `rate_limited` | Too many requests |
+| 500 | `server_error` | Internal server error |
+
+<Callout type="error" title="Rate Limits">
+  API requests are limited to 100 requests per minute per API key. Contact support for higher limits.
+</Callout>
+
+## API Flow
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as API Gateway
+    participant S as Search Service
+    participant D as Database
+
+    C->>A: GET /v1/search?q=setup
+    A->>A: Validate API Key
+    A->>S: Search query
+    S->>D: Full-text search
+    D-->>S: Results
+    S-->>A: Ranked results
+    A-->>C: JSON response
+```

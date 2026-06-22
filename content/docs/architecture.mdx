@@ -1,0 +1,110 @@
+---
+title: Architecture
+description: Understand the system architecture and design decisions behind DevDocs.
+category: Guides
+order: 3
+---
+
+DevDocs is built on a modern, performant architecture optimized for developer documentation.
+
+## System Overview
+
+```mermaid
+graph LR
+    subgraph Frontend
+        A[Next.js App Router]
+        B[React Components]
+        C[Tailwind CSS]
+    end
+    subgraph Content
+        D[MDX Files]
+        E[gray-matter]
+        F[next-mdx-remote]
+    end
+    subgraph Features
+        G[Shiki Highlighting]
+        H[Mermaid Diagrams]
+        I[Local Search]
+    end
+    A --> B
+    A --> D
+    D --> E
+    E --> F
+    F --> G
+    F --> H
+    A --> I
+```
+
+## Directory Structure
+
+```
+dev-docs-portal/
+├── content/docs/          # MDX documentation files
+├── src/
+│   ├── app/               # Next.js App Router pages
+│   ├── components/        # React components
+│   │   ├── layout/        # Header, Sidebar, TOC
+│   │   ├── mdx/           # MDX component overrides
+│   │   └── ui/            # Reusable UI components
+│   └── lib/               # Utilities and content loading
+└── public/                # Static assets
+```
+
+## Rendering Pipeline
+
+1. **Build time**: MDX files are read from `content/docs/`
+2. **Static generation**: Each doc page is pre-rendered at build time
+3. **Runtime**: Client-side search and navigation enhancements
+
+<Callout type="info" title="Static Generation">
+  All documentation pages use `generateStaticParams` for optimal performance and SEO.
+</Callout>
+
+## Component Architecture
+
+### Layout Components
+
+- **Header**: Sticky navigation with search, theme toggle, and GitHub link
+- **Sidebar**: Collapsible docs tree with active state highlighting
+- **TableOfContents**: Sticky right sidebar with scroll spy
+
+### MDX Components
+
+Custom components extend standard Markdown:
+
+```jsx
+<Callout type="warning" title="Important">
+  Custom callout components for highlighted content.
+</Callout>
+
+<Mermaid chart={`graph TD; A-->B;`} />
+```
+
+## Data Flow
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant N as Next.js
+    participant F as Filesystem
+    participant M as MDX Remote
+
+    U->>N: Request /docs/overview
+    N->>F: Read overview.mdx
+    F-->>N: Raw MDX + frontmatter
+    N->>M: Compile MDX
+    M-->>N: React components
+    N-->>U: Rendered HTML
+```
+
+## Performance Optimizations
+
+- Static page generation (SSG)
+- Font optimization with `next/font`
+- Code splitting per route
+- Minimal client-side JavaScript
+- Shiki highlighter cached at module level
+
+<Callout type="error" title="Avoid Client-Side Data Fetching">
+  Documentation content should always be loaded at build time, not fetched client-side.
+</Callout>

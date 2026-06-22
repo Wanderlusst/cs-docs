@@ -1,0 +1,99 @@
+---
+title: Setup
+description: Install and configure your DevDocs documentation portal.
+category: Getting Started
+order: 2
+---
+
+This guide walks you through installing DevDocs and configuring your first documentation site.
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js** 18.17 or later
+- **npm**, **yarn**, or **pnpm**
+- A code editor (VS Code recommended)
+
+<Callout type="warning" title="Node Version">
+  DevDocs requires Node.js 18+. Older versions are not supported and may cause build failures.
+</Callout>
+
+## Installation
+
+Clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/example/devdocs.git
+cd devdocs
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Configuration
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_SITE_NAME=DevDocs
+NEXT_PUBLIC_GITHUB_URL=https://github.com/example/devdocs
+DEVDOCS_API_KEY=your_api_key_here
+```
+
+### Site Configuration
+
+Edit `src/lib/config.ts` to customize your site:
+
+```typescript
+export const siteConfig = {
+  name: "DevDocs",
+  description: "Your project description",
+  githubUrl: "https://github.com/your-org/your-repo",
+  githubEditBase: "https://github.com/your-org/your-repo/edit/main/content/docs",
+};
+```
+
+## Adding Documentation
+
+Create new MDX files in the `content/docs/` directory:
+
+```markdown
+---
+title: My New Page
+description: A brief description for SEO and search.
+category: Guides
+order: 5
+---
+
+Your content here...
+```
+
+<Callout type="info">
+  Files are automatically discovered and added to navigation based on your `config.ts` navigation tree.
+</Callout>
+
+## Build for Production
+
+```bash
+npm run build
+npm start
+```
+
+<Callout type="success" title="Deployment Ready">
+  The static output is optimized for deployment on Vercel, Netlify, or any Node.js hosting platform.
+</Callout>
+
+## Troubleshooting
+
+| Issue | Solution |
+| --- | --- |
+| Build fails | Clear `.next` folder and rebuild |
+| MDX not rendering | Check frontmatter YAML syntax |
+| Search not working | Ensure content files exist in `content/docs/` |

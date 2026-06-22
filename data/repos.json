@@ -1,0 +1,367 @@
+[
+  {
+    "slug": "osdental-partners",
+    "name": "OSDental Partners",
+    "category": "website",
+    "tagline": "OSDental partner website",
+    "label": null,
+    "aiSummary": "OSDental partner website at partners.osdental.io. Source repo: osdental-ai/partner-resources on GitHub. Deploy via Vercel deployment hook.",
+    "howItWorks": "OSDental partner resources site.\n\n- Live: partners.osdental.io\n- GitHub: github.com/osdental-ai/partner-resources\n- Redeploy using the Vercel deployment hook",
+    "productionUrl": "https://partners.osdental.io/",
+    "deployments": [
+      {
+        "env": "production",
+        "url": "https://partners.osdental.io/",
+        "type": "site",
+        "label": "Live site"
+      },
+      {
+        "env": "production",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_HNgyyV4On1FaOsgJiVRb3CyzGCDK/xLGlXRrmS3",
+        "type": "hook",
+        "label": "Deployment hook",
+        "warning": "Do not open or click unintentionally"
+      }
+    ],
+    "envSheetUrl": "",
+    "githubUrl": "https://github.com/osdental-ai/partner-resources",
+    "techStack": ["Vercel", "Next.js"],
+    "owner": "OSDental",
+    "media": [],
+    "links": [
+      {
+        "label": "Env",
+        "url": "https://docs.google.com/document/d/1-fCesAcy54jagyqkUdWCZh2-cDzfwcEvZWCTa2kQTp8/edit?tab=t.hr92ww3leald"
+      },
+      {
+        "label": "Repository (GitHub)",
+        "url": "https://github.com/osdental-ai/partner-resources"
+      }
+    ]
+  },
+  {
+    "slug": "osdental-blogs",
+    "name": "OSDental Blogs",
+    "category": "blogs",
+    "tagline": "OSDental resources & articles",
+    "label": null,
+    "aiSummary": "OSDental blog and resources hub. Articles and topics live at resources.osdental.io. Repo maintained by Hemanth.",
+    "howItWorks": "OSDental resources site.\n\n- Live: resources.osdental.io\n- GitHub: github.com/osdental-ai/resources\n- Handled by Hemanth",
+    "productionUrl": "https://resources.osdental.io/",
+    "deployments": [
+      {
+        "env": "production",
+        "url": "https://resources.osdental.io/",
+        "type": "site",
+        "label": "Live site"
+      }
+    ],
+    "envSheetUrl": "",
+    "githubUrl": "https://github.com/osdental-ai/resources",
+    "techStack": ["Vercel"],
+    "owner": "Hemanth",
+    "media": [],
+    "links": [
+      {
+        "label": "Env",
+        "url": "https://docs.google.com/document/d/1-fCesAcy54jagyqkUdWCZh2-cDzfwcEvZWCTa2kQTp8/edit?tab=t.gct7jkcgaxbk"
+      },
+      {
+        "label": "Repository (GitHub)",
+        "url": "https://github.com/osdental-ai/resources"
+      }
+    ]
+  },
+  {
+    "slug": "carestack-website",
+    "name": "CareStack Website",
+    "category": "website",
+    "tagline": "Main CareStack marketing website",
+    "label": null,
+    "aiSummary": "CareStack primary website with production, staging, and dev Vercel projects. Each environment has its own deploy hook.",
+    "howItWorks": "CareStack public website on Vercel.\n\n- Production → carestack.com\n- Staging → staging.carestack.com\n- Dev → separate Vercel preview project\n\nUse deployment hooks only when you intend to trigger a build.",
+    "productionUrl": "https://carestack.com",
+    "deployments": [
+      {
+        "env": "production",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_9YaLa15EUmxtJLhsaffpJeP6XrMe/uJfR0lQKy7",
+        "type": "hook",
+        "label": "CareStack Website — deploy hook"
+      },
+      {
+        "env": "development",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_ete7LN9cenPKm4L7eN4oxqbQItJi/3W0DSpuQ6K",
+        "type": "hook",
+        "label": "CareStack Dev Website — deploy hook"
+      },
+      {
+        "env": "staging",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_9YaLa15EUmxtJLhsaffpJeP6XrMe/6bdQusKctL",
+        "type": "hook",
+        "label": "CareStack Staging (staging.carestack.com) — deploy hook"
+      }
+    ],
+    "envSheetUrl": "",
+    "githubUrl": "",
+    "techStack": ["Vercel", "Next.js"],
+    "owner": "CareStack",
+    "media": [],
+    "links": []
+  },
+  {
+    "slug": "opal-voice",
+    "name": "Opal Voice",
+    "category": "website",
+    "tagline": "Opal Voice production app",
+    "label": null,
+    "aiSummary": "Opal Voice production deployment on Vercel. Trigger builds via the production deployment hook.",
+    "howItWorks": "Opal Voice web app hosted on Vercel.\n\nUse the production deployment hook to redeploy — do not click unless you mean to trigger a build.",
+    "productionUrl": null,
+    "deployments": [
+      {
+        "env": "production",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_Ym7Jxosknlej5ZFscrVwi8U9fYK2/pGBRmzaPZC",
+        "type": "hook",
+        "label": "Production deployment hook",
+        "warning": "Do not open or click unintentionally"
+      }
+    ],
+    "envSheetUrl": "",
+    "githubUrl": "",
+    "techStack": ["Vercel"],
+    "owner": "CareStack",
+    "media": [],
+    "links": []
+  },
+  {
+    "slug": "acedsn-blogs",
+    "name": "AceDSN Blogs",
+    "category": "blogs",
+    "tagline": "AceDSN resources & blog content",
+    "label": null,
+    "aiSummary": "AceDSN blog/resources site. Live at resources.acedsn.com. Deploy via Vercel hook.",
+    "howItWorks": "Blog/resources site for AceDSN.\n\n- Live: resources.acedsn.com\n- Redeploy using the Vercel deployment hook",
+    "productionUrl": "https://resources.acedsn.com",
+    "deployments": [
+      {
+        "env": "production",
+        "url": "https://resources.acedsn.com",
+        "type": "site",
+        "label": "Live site"
+      },
+      {
+        "env": "production",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_JukMxD8WcRmIVA5W20rVy2d7QNaQ/8zQwvRJPxI",
+        "type": "hook",
+        "label": "Deployment hook",
+        "warning": "Do not open or click unintentionally"
+      }
+    ],
+    "envSheetUrl": "",
+    "githubUrl": "",
+    "techStack": ["Vercel"],
+    "owner": "CareStack",
+    "media": [],
+    "links": [
+      {
+        "label": "Env",
+        "url": "https://docs.google.com/document/d/1-fCesAcy54jagyqkUdWCZh2-cDzfwcEvZWCTa2kQTp8/edit?tab=t.9axn2d3ltrm"
+      },
+      {
+        "label": "Repository (Bitbucket)",
+        "url": "https://bitbucket.org/cstack-bb/cs_gpo_resources/src/main/?search_id=5bddae85-7110-40cb-a646-e881ebbdd23e"
+      }
+    ]
+  },
+  {
+    "slug": "aeka-website",
+    "name": "Aeka Website",
+    "category": "website",
+    "tagline": "Aeka AI main website",
+    "label": null,
+    "aiSummary": "Aeka main marketing website. Production at aeka.ai with a separate Vercel dev preview.",
+    "howItWorks": "Aeka public website.\n\n- Production: https://aeka.ai\n- Development: Vercel preview deployment\n- Production webhook triggers prod builds",
+    "productionUrl": "https://aeka.ai",
+    "deployments": [
+      {
+        "env": "production",
+        "url": "https://aeka.ai",
+        "type": "site",
+        "label": "Production URL"
+      },
+      {
+        "env": "development",
+        "url": "https://aeka-main-website-9pay6qhbm-care-stack-web-site.vercel.app",
+        "type": "site",
+        "label": "Development URL"
+      },
+      {
+        "env": "production",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_gBTFROnLnpcqRgXj2qogphGq3kib/XjXt99RVGn",
+        "type": "hook",
+        "label": "Production webhook",
+        "warning": "Do not open or click unintentionally"
+      }
+    ],
+    "envSheetUrl": "",
+    "githubUrl": "",
+    "techStack": ["Vercel", "Next.js"],
+    "owner": "CareStack",
+    "media": [],
+    "links": []
+  },
+  {
+    "slug": "carestack-blogs",
+    "name": "CareStack Blogs",
+    "category": "blogs",
+    "tagline": "CareStack website resources & blogs",
+    "label": null,
+    "aiSummary": "CareStack marketing resources site (carestack-website-resources). Next.js 14 + Sanity CMS — articles, case studies, ebooks, webinars across en / en-GB / en-AU locales. SSG via getStaticProps, Studio at /studio, deployed on Vercel.",
+    "howItWorks": "Headless CMS architecture.\n\n1. Content authored in Sanity Studio (/studio)\n2. GROQ queries (sanity.queries.ts) fetch data at build time\n3. Next.js Pages Router renders localized routes under [locale]/\n4. Portable text + dynamic components render rich content\n5. Vercel builds static pages (~4 min) on deploy hook trigger\n\nStack: Next.js 14 · Sanity 3 · Tailwind/SCSS · GTM + cs-tracker",
+    "productionUrl": "https://carestack-website-resources.vercel.app/",
+    "deployments": [
+      {
+        "env": "production",
+        "url": "https://carestack-website-resources.vercel.app/",
+        "type": "site",
+        "label": "Prod Vercel URL"
+      },
+      {
+        "env": "production",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_IUFRp60HVLmcQEBHfMGHrzGW6ckc/MWbcw2jdvS",
+        "type": "hook",
+        "label": "Prod deployment hook",
+        "warning": "Do not open or click unintentionally"
+      },
+      {
+        "env": "development",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_YBo3u41YUio5KV9qDs1A6s7l4MEH/YD9GEqoKgp",
+        "type": "hook",
+        "label": "Dev deployment hook",
+        "warning": "Do not open or click unintentionally"
+      }
+    ],
+    "envSheetUrl": "",
+    "githubUrl": "https://bitbucket.org/cstack-bb/carestack-website-resources/src",
+    "techStack": ["Next.js 14", "Sanity", "Vercel", "Tailwind"],
+    "owner": "CareStack",
+    "media": [],
+    "links": [
+      {
+        "label": "Env",
+        "url": "https://docs.google.com/document/d/1-fCesAcy54jagyqkUdWCZh2-cDzfwcEvZWCTa2kQTp8/edit?tab=t.0"
+      },
+      {
+        "label": "Repository (Bitbucket)",
+        "url": "https://bitbucket.org/cstack-bb/carestack-website-resources/src"
+      }
+    ]
+  },
+  {
+    "slug": "voicestack-blogs",
+    "name": "VoiceStack Blogs",
+    "category": "blogs",
+    "tagline": "VoiceStack resources & blog content",
+    "label": null,
+    "aiSummary": "VoiceStack blog/resources. Production at resources.voicestack.com with staging environment and separate deploy hooks.",
+    "howItWorks": "VoiceStack resources site.\n\n- Production: resources.voicestack.com + voicestack-resources.vercel.app\n- Staging: voicestack-resources-staging.vercel.app\n- Each env has its own Vercel deployment hook",
+    "productionUrl": "https://resources.voicestack.com",
+    "deployments": [
+      {
+        "env": "production",
+        "url": "https://resources.voicestack.com",
+        "type": "site",
+        "label": "Production URL"
+      },
+      {
+        "env": "production",
+        "url": "https://voicestack-resources.vercel.app/",
+        "type": "site",
+        "label": "Production Vercel URL"
+      },
+      {
+        "env": "production",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_LcUrrkFx1zLOc0QymnoAY0mVgZvV/a1qvbGeCv8",
+        "type": "hook",
+        "label": "Production deployment hook",
+        "warning": "Do not open or click unintentionally"
+      },
+      {
+        "env": "staging",
+        "url": "https://voicestack-resources-staging.vercel.app/",
+        "type": "site",
+        "label": "Staging URL"
+      },
+      {
+        "env": "staging",
+        "url": "https://api.vercel.com/v1/integrations/deploy/prj_U2sYSUrTlmGn1pXUhFykme7OvJtt/4Z4Wt0BvjG",
+        "type": "hook",
+        "label": "Staging deployment hook",
+        "warning": "Do not open or click unintentionally"
+      }
+    ],
+    "envSheetUrl": "",
+    "githubUrl": "https://bitbucket.org/cstack-bb/voicestack-resources/src/main/",
+    "techStack": ["Vercel"],
+    "owner": "CareStack",
+    "media": [],
+    "links": [
+      {
+        "label": "Env",
+        "url": "https://docs.google.com/document/d/1-fCesAcy54jagyqkUdWCZh2-cDzfwcEvZWCTa2kQTp8/edit?tab=t.da7jbpisy0sw"
+      },
+      {
+        "label": "Repository (Bitbucket)",
+        "url": "https://bitbucket.org/cstack-bb/voicestack-resources/src/main/?search_id=95d57cea-3b4b-4bb0-8b85-7ae229dba178"
+      }
+    ]
+  },
+  {
+    "slug": "cee-zoom",
+    "name": "CE Zoom",
+    "category": "website",
+    "tagline": "CE Zoom — GitHub, Sanity & Vercel",
+    "label": null,
+    "aiSummary": "CE Zoom project stack on GitHub, Sanity CMS, and Vercel. Shared marcomm credentials for team login access.",
+    "howItWorks": "CE Zoom platform.\n\n- GitHub & Sanity: use shared marcomm login below\n- Vercel: login with email (same username)\n- Credentials section has copy-ready logins",
+    "productionUrl": null,
+    "deployments": [],
+    "envSheetUrl": "",
+    "githubUrl": "",
+    "techStack": ["Vercel", "Sanity", "GitHub"],
+    "owner": "CareStack",
+    "media": [
+      {
+        "type": "iframe",
+        "url": "https://docs.google.com/document/d/1-fCesAcy54jagyqkUdWCZh2-cDzfwcEvZWCTa2kQTp8/preview?tab=t.4jekt659qed3",
+        "caption": "CE Zoom env",
+        "height": 720
+      }
+    ],
+    "links": [
+      {
+        "label": "Env",
+        "url": "https://docs.google.com/document/d/1-fCesAcy54jagyqkUdWCZh2-cDzfwcEvZWCTa2kQTp8/edit?tab=t.4jekt659qed3"
+      },
+      { "label": "GitHub", "url": "https://github.com/login" },
+      { "label": "Sanity", "url": "https://www.sanity.io/login" },
+      { "label": "Vercel", "url": "https://vercel.com/login" }
+    ],
+    "credentials": [
+      {
+        "service": "GitHub & Sanity",
+        "fields": [
+          { "label": "Username", "value": "marcomm-user+ceezoom@carestack.com" },
+          { "label": "Password", "value": "ceezoom@123", "secret": true }
+        ]
+      },
+      {
+        "service": "Vercel",
+        "note": "Login with Email",
+        "fields": [
+          { "label": "Username", "value": "marcomm-user+ceezoom@carestack.com" }
+        ]
+      }
+    ]
+  }
+]

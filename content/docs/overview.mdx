@@ -1,0 +1,69 @@
+---
+title: Overview
+description: Get started with DevDocs — a premium developer documentation portal.
+category: Getting Started
+order: 1
+---
+
+Welcome to **DevDocs**, a modern documentation portal designed for developer teams. This guide covers everything you need to know to get up and running quickly.
+
+## What is DevDocs?
+
+DevDocs is a fast, beautiful documentation platform built with Next.js 14, featuring:
+
+- Static generation for blazing-fast page loads
+- Full-text search with keyboard shortcuts
+- Syntax-highlighted code blocks with copy buttons
+- Mermaid diagram support
+- Responsive design for all devices
+
+<Callout type="info" title="Pro Tip">
+  Press **⌘K** (or **Ctrl+K** on Windows) anywhere to open the search dialog instantly.
+</Callout>
+
+## Quick Example
+
+Here's a simple TypeScript example to get you started:
+
+```typescript
+import { DevDocs } from "@devdocs/sdk";
+
+const docs = new DevDocs({
+  apiKey: process.env.DEVDOCS_API_KEY,
+  environment: "production",
+});
+
+const page = await docs.getPage("overview");
+console.log(page.title, page.content);
+```
+
+## Architecture Overview
+
+```mermaid
+graph TD
+    A[User Request] --> B[Next.js App Router]
+    B --> C[Static Generation]
+    C --> D[MDX Content]
+    D --> E[Shiki Syntax Highlighting]
+    B --> F[Search API]
+    F --> G[FlexSearch Index]
+```
+
+## Feature Comparison
+
+| Feature | DevDocs | Traditional Docs |
+| --- | --- | --- |
+| Search | Instant local search | Server round-trip |
+| Code blocks | Shiki + copy button | Basic pre/code |
+| Dark mode | Built-in default | Often missing |
+| Mobile | Fully responsive | Limited |
+
+<Callout type="success" title="Ready to go?">
+  Head to the [Setup guide](/docs/setup) to install and configure your documentation portal.
+</Callout>
+
+## Next Steps
+
+1. Complete the [setup guide](/docs/setup)
+2. Review the [architecture](/docs/architecture) documentation
+3. Explore the [API reference](/docs/api/endpoints)

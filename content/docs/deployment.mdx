@@ -1,0 +1,104 @@
+---
+title: Deployment
+description: Deploy your DevDocs portal to production environments.
+category: Guides
+order: 4
+---
+
+Deploy your documentation portal to production with these platform-specific guides.
+
+## Vercel (Recommended)
+
+The simplest deployment option for Next.js applications:
+
+```bash
+npm install -g vercel
+vercel
+```
+
+Or connect your GitHub repository for automatic deployments on push.
+
+<Callout type="info">
+  Vercel automatically detects Next.js and configures optimal build settings.
+</Callout>
+
+## Docker
+
+Create a `Dockerfile`:
+
+```dockerfile
+FROM node:18-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM node:18-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/content ./content
+EXPOSE 3000
+CMD ["npm", "start"]
+```
+
+Build and run:
+
+```bash
+docker build -t devdocs .
+docker run -p 3000:3000 devdocs
+```
+
+## Environment Variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_NAME` | No | Site display name |
+| `NEXT_PUBLIC_GITHUB_URL` | No | GitHub repository URL |
+| `DEVDOCS_API_KEY` | No | API key for external services |
+
+## CI/CD Pipeline
+
+Example GitHub Actions workflow:
+
+```yaml
+name: Deploy
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint
+```
+
+<Callout type="success" title="Production Checklist">
+  - Run `npm run build` locally before deploying
+  - Verify all MDX files have valid frontmatter
+  - Test search functionality
+  - Check mobile responsiveness
+</Callout>
+
+## Custom Domain
+
+Configure your DNS to point to your deployment platform:
+
+```bash
+# Example DNS records
+CNAME  docs    cname.vercel-dns.com
+```
+
+<Callout type="warning">
+  Allow up to 48 hours for DNS propagation when configuring custom domains.
+</Callout>
